@@ -3,17 +3,17 @@ data <- read.csv("diabetes_unclean.csv", stringsAsFactors = FALSE)
 dataclean <- data
 
 # Understand the raw dataset.
-print(dim(data))
-print(names(data))
+dim(data)
+names(data)
 str(data)
-print(head(data))
-print(summary(data))
+head(data)
+summary(data)
 
 # Check missing values.
-print(any(is.na(dataclean)))
-print(sum(is.na(dataclean)))
-print(colSums(is.na(dataclean)))
-print(round(colMeans(is.na(dataclean)) * 100, 2))
+any(is.na(dataclean))
+sum(is.na(dataclean))
+colSums(is.na(dataclean))
+round(colMeans(is.na(dataclean)) * 100, 2)
 
 # Standardize categorical values.
 dataclean$Gender <- toupper(trimws(dataclean$Gender))
@@ -22,7 +22,7 @@ print(unique(dataclean$Gender))
 print(unique(dataclean$CLASS))
 
 # Check which classes contain incomplete records.
-print(table(dataclean$CLASS, !complete.cases(dataclean)))
+table(dataclean$CLASS, !complete.cases(dataclean))
 
 # Remove rows with missing values.
 # The raw dataset has only 15 incomplete records, all in CLASS Y.

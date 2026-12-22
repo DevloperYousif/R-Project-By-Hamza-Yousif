@@ -1,0 +1,27 @@
+Naive Bayes
+      Predicted
+Actual   N   P   Y
+     N  20   0   4
+     P   2  10   1
+     Y   9   3 164
+
+Decision Tree
+      Predicted
+Actual   N   P   Y
+     N  23   0   1
+     P   0  11   2
+     Y   2   0 174
+
+KNN
+      Predicted
+Actual   N   P   Y
+     N  16   4   4
+     P   5   2   6
+     Y   3   3 170
+
+Support Vector Machine
+      Predicted
+Actual   N   P   Y
+     N  20   0   4
+     P   5   3   5
+     Y   4   1 171

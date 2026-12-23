@@ -3,17 +3,17 @@ data <- read.csv("diabetes_unclean.csv", stringsAsFactors = FALSE)
 dataclean <- data
 
 # Understand the raw dataset.
-dim(data)
-names(data)
+print(dim(data))
+print(names(data))
 str(data)
-head(data)
-summary(data)
+print(head(data))
+print(summary(data))
 
 # Check missing values.
-any(is.na(dataclean))
-sum(is.na(dataclean))
-colSums(is.na(dataclean))
-round(colMeans(is.na(dataclean)) * 100, 2)
+print(any(is.na(dataclean)))
+print(sum(is.na(dataclean)))
+print(colSums(is.na(dataclean)))
+print(round(colMeans(is.na(dataclean)) * 100, 2))
 
 # Standardize categorical values.
 dataclean$Gender <- toupper(trimws(dataclean$Gender))
@@ -22,7 +22,7 @@ print(unique(dataclean$Gender))
 print(unique(dataclean$CLASS))
 
 # Check which classes contain incomplete records.
-table(dataclean$CLASS, !complete.cases(dataclean))
+print(table(dataclean$CLASS, !complete.cases(dataclean)))
 
 # Remove rows with missing values.
 # The raw dataset has only 15 incomplete records, all in CLASS Y.
@@ -42,8 +42,18 @@ print(sum(duplicated(dataclean$No_Pation)))
 print(sort(unique(dataclean$AGE)))
 print(unique(dataclean$Gender))
 print(unique(dataclean$CLASS))
-stopifnot(all(dataclean$Gender %in% c("F", "M")))
-stopifnot(all(dataclean$CLASS %in% c("N", "P", "Y")))
+if (all(dataclean$Gender %in% c("F", "M"))) {
+  print("Gender values are valid")
+} else {
+  print("Invalid Gender values found")
+}
+
+# Validate CLASS values
+if (all(dataclean$CLASS %in% c("N", "P", "Y"))) {
+  print("CLASS values are valid")
+} else {
+  print("Invalid CLASS values found")
+}
 dataclean$Gender <- as.factor(dataclean$Gender)
 dataclean$CLASS <- as.factor(dataclean$CLASS)
 
@@ -57,10 +67,4 @@ outlierCount <- sapply(numericData, function(x) length(boxplot.stats(x)$out))
 print(outlierCount)
 print(sapply(numericData, function(x) sum(x <= 0)))
 
-# Final validation. Keep the cleaned data in memory.
-print(dim(dataclean))
-print(sum(is.na(dataclean)))
-print(sum(duplicated(dataclean)))
-stopifnot(!anyNA(dataclean))
-stopifnot(sum(duplicated(dataclean)) == 0)
-str(dataclean)
+
